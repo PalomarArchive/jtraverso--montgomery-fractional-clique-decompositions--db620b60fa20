@@ -1,0 +1,15 @@
+{
+  "challenge_module": "MontgomeryChallenge",
+  "solution_module": "MontgomerySolution",
+  "theorem_names": [
+    "Montgomery2016.theorem_1_1",
+    "Montgomery2016.fracCliqueDecomp_of_minDegree"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

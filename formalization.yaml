@@ -1,0 +1,126 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Fractional clique decompositions of dense partite graphs"
+  description: >-
+    A Lean 4 / Mathlib formalization of the main theorem of R. Montgomery, "Fractional clique
+    decompositions of dense partite graphs" (arXiv:1603.01039; Combin. Probab. Comput. 26 (2017)):
+    for r ≥ 3, every balanced K_r-divisible r-partite graph with parts of size n in which every
+    vertex has at least (1 − 1/(10⁶r³))n neighbours in every other part has a fractional
+    K_r-decomposition (Theorem 1.1); and its non-partite consequence: every graph on n vertices
+    with minimum degree at least (1 − 1/(10⁶r³))n has a fractional K_r-decomposition. The whole
+    proof is formalized: clique counts (Proposition 3.2, Lemma 3.3), the two gadgets (Lemmas 4.2,
+    4.3), the splitting lemma (Lemma 4.4), the moving lemmas (Lemmas 5.2, 5.3, 5.6) and the final
+    averaging. Not formalized: Theorem 1.2 (integral decompositions), which also needs the
+    fractional-to-exact transfer of Barber, Kühn, Lo, Osthus and Taylor.
+  authors:
+    - "Juan Pablo Traverso Gianini"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Juan Pablo Traverso Gianini"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C70", "05C35"]
+
+sources:
+  - title: "Fractional clique decompositions of dense partite graphs"
+    authors:
+      - "Richard Montgomery"
+    id: "arXiv:1603.01039"
+    type: "preprint"
+    location: >-
+      arXiv:1603.01039v1 (3 March 2016), Theorem 1.1, the non-partite consequence in the
+      introduction, Proposition 3.2, Lemmas 3.3, 4.2, 4.3, 4.4, 5.2, 5.3 and 5.6
+    relationship: "formalizes"
+    note: >-
+      Published as Combinatorics, Probability and Computing 26 (2017), 911–943. The formalization
+      is by a different author; the article's author was not involved. Lemma 4.2 is formalized
+      with an extra condition on its family of cliques that the article's count tacitly needs
+      (see fidelity).
+    license: "unknown"
+    author_endorsement: "none"
+
+related_formalizations:
+  - id: "PALOMAR-2026-10-15-000008 (jtraverso/dross-fractional-triangle-decomposition)"
+    relationship: "other"
+    note: >-
+      Dross's theorem (fractional triangle decompositions of graphs with minimum degree at least
+      0.9n) is the triangle analogue in the non-partite setting; no code is shared.
+  - id: "PALOMAR-2026-10-30-000008 (jtraverso/fractional-triangle-decompositions-tripartite)"
+    relationship: "other"
+    note: >-
+      The definition IsFracCliqueDecomp has the same form as IsFracTriangleDecomp of that entry,
+      with r-cliques in place of triangles; no code is shared.
+
+status:
+  scope: >-
+    Both statements are proved, for every finite vertex type and every r ≥ 3, with the article's
+    constant 1/(10⁶r³). Known gap: Theorem 1.2 of the article (K_r-divisible balanced r-partite
+    graphs with δ̂(G) ≥ (1 − 1/(10⁶r³))n and n large have a K_r-decomposition) is not formalized;
+    it combines Theorem 1.1 with the fractional-to-exact transfer of Barber, Kühn, Lo, Osthus and
+    Taylor (arXiv:1603.01043), which is not part of this entry.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code (Anthropic)"
+      tool_setup: >-
+        Wrote the whole Lean development (Montgomery/), the Challenge/Solution pair and the
+        packaging, from the article, under the author's direction. Checked with a local build and
+        #print axioms (Lean v4.35.0-rc3, Mathlib c55e6e786f49471c72fbddbec5415808896aec1e).
+      cost:
+        wall_time: "about two days"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "Natural-language instructions in Spanish, directed by the author."
+  spend_usd: "not tracked"
+  notes: >-
+    The Lean development is AI-written under the author's direction and mechanically verified:
+    no sorry, axioms limited to propext, Classical.choice and Quot.sound.
+
+fidelity:
+  divergences: >-
+    An r-partite graph is a SimpleGraph on a finite type with a map part : V → Fin r separating
+    adjacent vertices; balanced with parts of size n means every fibre of part has n elements.
+    A fractional K_r-decomposition is a weighting w : Finset V → ℝ, nonnegative everywhere, whose
+    sum over the r-cliques containing each edge (the r-cliques t with the edge in edgesIn G t) is
+    one; values off the cliques are irrelevant. The degree hypothesis of Theorem 1.1 is stated
+    vertex by vertex for each other part. The non-partite consequence is stated with n the number
+    of vertices, as in the introduction of the article. Proof routes: Lemma 4.2 requires the
+    cliques A of its family to avoid the vertices u_i; without this, a clique of the construction
+    can contain two of the u_i and the bound "|ψ(K)| = 0 unless |V(K) ∩ U| ≤ 1" fails; the
+    condition costs one vertex per part in the count of the family. The gadgets are averages of
+    explicit combinations of clique indicators rather than α_K·φ(K)/|ℋ|. In the final averaging
+    the overlap counts use the pairs of K' instead of the article's case split; the bound obtained
+    is 31000n²r²/k against the available 4n²/5·10⁵r²/k. The intermediate lemmas keep the article's
+    constants.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 (AI agent in Claude Code, acting for the author)"
+  notes: >-
+    Agent review by Claude Opus 5.5, distinct from the mechanical verification: the agent checked
+    the two statements and the definitions against the article. No independent human review of the
+    formalization has been performed, and the article's author has not reviewed it.
+
+alignment:
+  namespace: "Montgomery2016"
+  statements:
+    - source: "Theorem 1.1: K_r-divisible balanced r-partite G with δ̂(G) ≥ (1 − 1/(10⁶r³))n has a fractional K_r-decomposition"
+      lean: "Montgomery2016.theorem_1_1"
+      module: "MontgomeryChallenge"
+      status: "proved"
+    - source: "Introduction: δ(G) ≥ (1 − 1/(10⁶r³))n implies a fractional K_r-decomposition"
+      lean: "Montgomery2016.fracCliqueDecomp_of_minDegree"
+      module: "MontgomeryChallenge"
+      status: "proved"
+
+acknowledgements: >-
+  Mathlib and the Lean community.
